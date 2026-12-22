@@ -36,9 +36,7 @@
       "import": "./dist/server/index.js"
     }
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -47,7 +45,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "typecheck:fast": "tsgo --noEmit",
-    "lint": "biome check src",
+    "lint": "biome lint src",
+    "format": "bun fmt --no-script src",
+    "format:check": "bun fmt --no-script --check src",
     "prepare": "husky"
   },
   "dependencies": {
@@ -73,9 +73,7 @@
     "vitest": "^4.1.9"
   },
   "lint-staged": {
-    "src/**/*.{ts,tsx,js,jsx,json}": [
-      "biome check --write --no-errors-on-unmatched"
-    ]
+    "src/**/*.{ts,tsx,js,jsx,json}": ["biome lint --write --no-errors-on-unmatched"]
   },
   "overrides": {
     "esbuild": "^0.28.1"

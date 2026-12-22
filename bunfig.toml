@@ -1,0 +1,38 @@
+[fmt]
+printWidth = 100
+tabWidth = 2
+useTabs = false
+semi = true
+singleQuote = true
+trailingComma = "all"
+endOfLine = "lf"
+embeddedLanguageFormatting = "off"
+ignorePatterns = [
+  "dist",
+  "build",
+  ".react-router",
+  "*.md",
+  "*.mdx",
+  "*.markdown",
+  "*.yml",
+  "*.yaml",
+  "*.toml",
+  "*.html",
+  "*.vue",
+  "*.svelte",
+  "*.astro",
+  "*.scss",
+  "*.less",
+  "*.hbs",
+]
+
+[fmt.sortImports]
+groups = ["protocol", ["builtin", "external"], ["internal", "subpath"], "parent", ["sibling", "index"], "unknown"]
+customGroups = [{ groupName = "protocol", elementNamePattern = ["node:*", "node:*/**", "bun:*"] }]
+internalPattern = ["@/", "~/", "#", "$", "%"]
+newlinesBetween = false
+partitionByNewline = true
+
+[[fmt.overrides]]
+files = ["**/*.css"]
+options = { singleQuote = false }

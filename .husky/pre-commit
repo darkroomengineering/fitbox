@@ -1,1 +1,2 @@
+bun fmt --no-script --staged src
 bun x lint-staged
