@@ -26,6 +26,10 @@ jobs:
       - name: Lint
         run: bun run lint
 
+      - name: Annotate lint findings
+        if: failure()
+        run: bun run lint --format=github
+
       - name: Typecheck
         run: bun x tsc --noEmit
 

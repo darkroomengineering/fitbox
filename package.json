@@ -45,7 +45,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "typecheck:fast": "tsgo --noEmit",
-    "lint": "biome lint src",
+    "lint": "bun lint --no-script --threads=4 --report-unused-disable-directives --max-warnings=0 src",
     "format": "bun fmt --no-script src",
     "format:check": "bun fmt --no-script --check src",
     "prepare": "husky"
@@ -62,18 +62,13 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.1",
     "@types/react": "^19.0.0",
     "@typescript/native-preview": "^7.0.0-dev.20260623.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
     "react": "^19.0.0",
     "tsup": "^8.5.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.9"
-  },
-  "lint-staged": {
-    "src/**/*.{ts,tsx,js,jsx,json}": ["biome lint --write --no-errors-on-unmatched"]
   },
   "overrides": {
     "esbuild": "^0.28.1"
