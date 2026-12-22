@@ -217,9 +217,8 @@ describe('layoutFit', () => {
 
 describe('server LRU cache', () => {
   it('evicts the least-recently-used entry past the cap', async () => {
-    const { fitCached, clearServerCache, configureServerCanvas } = await import(
-      '../server/index.js'
-    );
+    const { fitCached, clearServerCache, configureServerCanvas } =
+      await import('../server/index.js');
     clearServerCache();
     // Shrink the cache to 2 so we can observe eviction.
     configureServerCanvas(

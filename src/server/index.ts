@@ -1,16 +1,16 @@
 import {
+  fit,
   type FitHandle,
   type FitOptions,
   type FitResult,
+  fluidFit,
+  fluidFitMultiLine,
   type FluidFitMultiLineOptions,
   type FluidFitMultiLineResult,
   type FluidFitOptions,
   type FluidFitResult,
-  fit,
-  fluidFit,
-  fluidFitMultiLine,
-  type PrepareOptions,
   prepare,
+  type PrepareOptions,
 } from '../core/index.js';
 
 type CanvasLike = {

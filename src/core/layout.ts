@@ -1,10 +1,10 @@
 import { layoutWithLines } from '@chenglou/pretext';
 import {
   DEFAULT_LINE_HEIGHT,
+  fit,
   type FitHandle,
   type FitOptions,
   type FitResult,
-  fit,
 } from './fit.js';
 
 export type LayoutFitLine = {
