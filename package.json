@@ -6,6 +6,7 @@
   "sideEffects": false,
   "author": "darkroom.engineering",
   "license": "MIT",
+  "packageManager": "bun@1.5.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/darkroomengineering/fitbox.git"
@@ -35,7 +36,9 @@
       "import": "./dist/server/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -70,7 +73,9 @@
     "vitest": "^4.1.9"
   },
   "lint-staged": {
-    "src/**/*.{ts,tsx,js,jsx,json}": ["biome check --write --no-errors-on-unmatched"]
+    "src/**/*.{ts,tsx,js,jsx,json}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
   },
   "overrides": {
     "esbuild": "^0.28.1"
