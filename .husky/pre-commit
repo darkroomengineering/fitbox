@@ -1,1 +1,2 @@
-bun x lint-staged
+bun fmt --no-script --staged src
+bun lint --no-script --threads=4 --staged --fix --max-warnings=0 src

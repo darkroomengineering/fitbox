@@ -1,6 +1,6 @@
 import {
-  type CSSProperties,
   createElement,
+  type CSSProperties,
   type HTMLAttributes,
   type ReactElement,
   useCallback,
@@ -12,13 +12,13 @@ import {
 } from 'react';
 import {
   DEFAULT_LINE_HEIGHT,
+  fit,
   type FitHandle,
   type FitOptions,
   type FitResult,
   type FluidFitResult,
-  fit,
-  type PrepareOptions,
   prepare,
+  type PrepareOptions,
 } from '../core/index.js';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;

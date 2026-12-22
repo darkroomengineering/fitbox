@@ -3,8 +3,8 @@ import {
   DEFAULT_LINE_HEIGHT,
   DEFAULT_MAX_SIZE,
   DEFAULT_MIN_SIZE,
-  type FitHandle,
   fit,
+  type FitHandle,
   round,
 } from './fit.js';
 
@@ -115,7 +115,7 @@ export function fluidFitMultiLine(
   }
 
   const segments: FluidFitSegment[] = [];
-  for (let start = 0; start < probes.length; ) {
+  for (let start = 0; start < probes.length;) {
     const a = probes[start]!;
     let end = start + 1;
     while (end < probes.length && probes[end]!.lineCount === a.lineCount) end++;
