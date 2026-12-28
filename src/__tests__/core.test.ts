@@ -6,7 +6,12 @@ vi.mock('@chenglou/pretext', () => {
   // This lets us drive exact expectations.
   const charWidth = 0.5;
   return {
-    prepareWithSegments: (text: string) => ({ text, charWidth }),
+    prepareWithSegments: (text: string) => ({
+      text,
+      charWidth,
+      widths: Array.from(text, () => charWidth),
+      kinds: Array.from(text, () => 'text'),
+    }),
     measureNaturalWidth: (h: { text: string; charWidth: number }) => h.text.length * h.charWidth,
     measureLineStats: (h: { text: string; charWidth: number }, maxWidth: number) => {
       // Naively wrap on characters: no word breaks. Good enough for math tests.
@@ -99,6 +104,17 @@ describe('fit - multi-line binary search', () => {
     for (const line of result.lines) {
       expect(line.width).toBeLessThanOrEqual(32);
     }
+  });
+
+  it('does not rely on a mid-word break to satisfy maxLines', () => {
+    const handle = prepare('ABCDE FG', 'Inter');
+    // The line mock fits four glyphs per line at 72px, but the browser
+    // needs to fit the whole five-glyph first word (2.5 at 1px).
+    handle.pretext.widths = [2.5, 0.5, 1];
+    handle.pretext.kinds = ['text', 'space', 'text'];
+    const result = fit(handle, { width: 144, maxLines: 2, minSize: 48, maxSize: 72 });
+    expect(result.fontSize).toBeGreaterThan(57.3);
+    expect(result.fontSize).toBeLessThanOrEqual(57.6);
   });
 
   it('respects height bound', () => {
