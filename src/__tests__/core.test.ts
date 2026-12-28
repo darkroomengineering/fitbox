@@ -6,7 +6,12 @@ vi.mock('@chenglou/pretext', () => {
   // This lets us drive exact expectations.
   const charWidth = 0.5;
   return {
-    prepareWithSegments: (text: string) => ({ text, charWidth }),
+    prepareWithSegments: (text: string) => ({
+      text,
+      charWidth,
+      widths: Array.from(text, () => charWidth),
+      kinds: Array.from(text, () => 'text'),
+    }),
     measureNaturalWidth: (h: { text: string; charWidth: number }) => h.text.length * h.charWidth,
     measureLineStats: (h: { text: string; charWidth: number }, maxWidth: number) => {
       // Naively wrap on characters: no word breaks. Good enough for math tests.
@@ -87,6 +92,29 @@ describe('fit - multi-line binary search', () => {
     expect(result.fontSize).toBeGreaterThan(19.5);
     expect(result.fontSize).toBeLessThanOrEqual(20);
     expect(result.lineCount).toBeLessThanOrEqual(2);
+  });
+
+  it('keeps unbreakable lines within the box even when the line count fits', () => {
+    // Each glyph is 0.5px at 1px. Two lines fit at 72px, but each would be 36px wide.
+    const handle = prepare('AB', 'Inter');
+    const result = layoutFit(handle, { width: 32, maxLines: 2, minSize: 48, maxSize: 72 });
+    expect(result.lineCount).toBe(2);
+    expect(result.fontSize).toBeGreaterThanOrEqual(63.75);
+    expect(result.fontSize).toBeLessThanOrEqual(64);
+    for (const line of result.lines) {
+      expect(line.width).toBeLessThanOrEqual(32);
+    }
+  });
+
+  it('does not rely on a mid-word break to satisfy maxLines', () => {
+    const handle = prepare('ABCDE FG', 'Inter');
+    // The line mock fits four glyphs per line at 72px, but the browser
+    // needs to fit the whole five-glyph first word (2.5 at 1px).
+    handle.pretext.widths = [2.5, 0.5, 1];
+    handle.pretext.kinds = ['text', 'space', 'text'];
+    const result = fit(handle, { width: 144, maxLines: 2, minSize: 48, maxSize: 72 });
+    expect(result.fontSize).toBeGreaterThan(57.3);
+    expect(result.fontSize).toBeLessThanOrEqual(57.6);
   });
 
   it('respects height bound', () => {
