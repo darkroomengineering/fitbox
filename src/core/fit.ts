@@ -84,10 +84,12 @@ export function fit(target: FitHandle, opts: FitOptions): FitResult {
   // Scaling invariant: stats at fontSize s with box width
   //   equal stats at 1px with box (width / s).
   const probe = (s: number) => {
-    const { lineCount } = measureLineStats(target.pretext, width / s);
+    const availableWidth = width / s;
+    const { lineCount, maxLineWidth } = measureLineStats(target.pretext, availableWidth);
+    const withinWidth = maxLineWidth <= availableWidth;
     const withinLines = maxLines === undefined || lineCount <= maxLines;
     const withinHeight = height === undefined || lineCount * s * lineHeight <= height;
-    return { ok: withinLines && withinHeight, lineCount };
+    return { ok: withinWidth && withinLines && withinHeight, lineCount };
   };
 
   const maxProbe = probe(maxSize);

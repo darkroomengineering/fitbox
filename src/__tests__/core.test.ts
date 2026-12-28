@@ -89,6 +89,18 @@ describe('fit - multi-line binary search', () => {
     expect(result.lineCount).toBeLessThanOrEqual(2);
   });
 
+  it('keeps unbreakable lines within the box even when the line count fits', () => {
+    // Each glyph is 0.5px at 1px. Two lines fit at 72px, but each would be 36px wide.
+    const handle = prepare('AB', 'Inter');
+    const result = layoutFit(handle, { width: 32, maxLines: 2, minSize: 48, maxSize: 72 });
+    expect(result.lineCount).toBe(2);
+    expect(result.fontSize).toBeGreaterThanOrEqual(63.75);
+    expect(result.fontSize).toBeLessThanOrEqual(64);
+    for (const line of result.lines) {
+      expect(line.width).toBeLessThanOrEqual(32);
+    }
+  });
+
   it('respects height bound', () => {
     const handle = prepare('abcdefghij', 'Inter');
     // 10 chars, naturalWidth 5. width 50 → single-line fits at fontSize 10.
